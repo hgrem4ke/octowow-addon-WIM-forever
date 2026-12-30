@@ -2283,12 +2283,12 @@ end
 
 RegisterWidgetTrigger("close", "whisper,chat,w2w", "OnEnter", function(self)
 		if(db.showToolTips == true) then
-			_G.GameTooltip:SetOwner(self, "ANCHOR_TOPRIGHT");
-			_G.GameTooltip:SetText(L["<Shift-Click> to close window."]);
+			GetTooltip():SetOwner(self, "ANCHOR_TOPRIGHT");
+			GetTooltip():SetText(L["<Shift-Click> to close window."]);
 		end
 	end);
 
-RegisterWidgetTrigger("close", "whisper,chat,w2w", "OnLeave", function(self) _G.GameTooltip:Hide(); end);
+RegisterWidgetTrigger("close", "whisper,chat,w2w", "OnLeave", function(self) GetTooltip():Hide(); end);
 
 RegisterWidgetTrigger("close", "whisper,chat,w2w,demo", "OnClick", function(self)
 		if(IsShiftKeyDown() or self.forceShift or self.parentWindow.type == "demo") then
@@ -2500,9 +2500,9 @@ RegisterWidgetTrigger("chat_display", "whisper,chat,w2w", "OnHyperlinkEnter", fu
                                 local t = string.match(link, "^(.-):")
                                 if(t == "item" or t == "enchant" or t == "spell" or t == "quest") then
                                 	lastTTlink = t
-                                	_G.GameTooltip:SetOwner(_G.UIParent, "ANCHOR_CURSOR");
-                                	_G.GameTooltip:SetHyperlink(link);
-                                	_G.GameTooltip:Show();
+                                	GetTooltip():SetOwner(_G.UIParent, "ANCHOR_CURSOR");
+                                	GetTooltip():SetHyperlink(link);
+                                	GetTooltip():Show();
                                 end
                         end
 		end)
@@ -2513,8 +2513,8 @@ RegisterWidgetTrigger("chat_display", "whisper,chat,w2w", "OnHyperlinkLeave", fu
                         if(db.hoverLinks) then
                                 local t = lastTTlink	--string.match(link, "^(.-):")
                                 if(t == "item" or t == "enchant" or t == "spell" or t == "quest") then
-                                    _G.GameTooltip:ClearLines()
-									_G.GameTooltip:Hide()
+                                    GetTooltip():ClearLines()
+									GetTooltip():Hide()
                                 	lastTTlink = nil
                                 end
                         end

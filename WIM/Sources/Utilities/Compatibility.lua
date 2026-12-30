@@ -19,6 +19,24 @@ function utils.compat.GetMouseTopFocus()
 end
 
 
+--------------------------------------
+--           WIM's tooltip          --
+--------------------------------------
+
+-- WIM must not use the game's GameTooltip. Showing or hiding it from addon code
+-- leaves fields on it that are tainted by WIM. When the client then reuses it
+-- for something in the world, that taint can reach Blizzard's tooltip code,
+-- which is refused access to secret values and errors with "attempt to index
+-- local 'color' (a secret table value, while execution tainted by 'WIM')".
+local tooltip;
+
+function WIM.GetTooltip()
+	if(not tooltip) then
+		tooltip = CreateFrame("GameTooltip", "WIMTooltip", UIParent, "GameTooltipTemplate");
+	end
+	return tooltip;
+end
+
 ---------------------------------------
 --- Questie Compatibility Functions ---
 ---------------------------------------

@@ -9,7 +9,12 @@ local strmatch,gsub,ipairs,strlen,strsub,select = strmatch,gsub,ipairs,strlen,st
 local hooksecurefunc,C_Texture = hooksecurefunc,C_Texture;
 local CreateFrame,GetCursorPosition,PlaySound = CreateFrame,GetCursorPosition,PlaySound;
 local GetScreenWidth,GetScreenHeight = GetScreenWidth,GetScreenHeight;
-local GetCVar,SetCVar,GetAppropriateTooltip = GetCVar,SetCVar,GetAppropriateTooltip;
+local GetCVar,SetCVar = GetCVar,SetCVar;
+-- WIM: use WIM's own tooltip instead of GameTooltip, see WIM.GetTooltip()
+local function GetAppropriateTooltip()
+	local WIM = _G.WIM;
+	return WIM and WIM.GetTooltip and WIM.GetTooltip() or _G.GameTooltip;
+end
 local UIParent,SOUNDKIT,GameTooltip_SetTitle = UIParent,SOUNDKIT,GameTooltip_SetTitle;
 local GameFontDisableSmallLeft = GameFontDisableSmallLeft;
 local GameFontHighlightSmallLeft = GameFontHighlightSmallLeft;

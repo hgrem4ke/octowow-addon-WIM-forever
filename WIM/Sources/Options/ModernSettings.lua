@@ -1694,7 +1694,7 @@ local function ensureBugReportHolder()
         end);
 
         link:SetScript("OnLeave", function()
-            _G.GameTooltip:Hide();
+            GetTooltip():Hide();
         end);
 
         holder.wimTitle = title;

@@ -49,15 +49,15 @@ local function createButton(parent)
 				buttons[self.index].scripts.OnEnter(self);
 			else
 				if(db.showToolTips) then
-					_G.GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
-					_G.GameTooltip:SetText(buttons[self.index].title);
+					GetTooltip():SetOwner(self, "ANCHOR_RIGHT");
+					GetTooltip():SetText(buttons[self.index].title);
 				end
 			end
 		end);
 	button:SetScript("OnLeave", function(self)
 			local buttons = getButtonTable(parent.type);
 
-			_G.GameTooltip:Hide();
+			GetTooltip():Hide();
 			if(buttons[self.index].scripts and buttons[self.index].scripts.OnLeave) then
 				buttons[self.index].scripts.OnLeave(self, button);
 			end
@@ -449,24 +449,24 @@ RegisterShortcut("location", L["Player Location"], {
 		local guild = self.parentWindow.guild ~= "" and self.parentWindow.guild or L["Unknown"];
 		local tbl = self.parentWindow.w2w;
 		if (not tbl or not tbl.services) then
-			_G.GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
-			_G.GameTooltip:AddLine("|cff" .. self.parentWindow.classColor .. self.parentWindow.theUser .. "|r");
+			GetTooltip():SetOwner(self, "ANCHOR_RIGHT");
+			GetTooltip():AddLine("|cff" .. self.parentWindow.classColor .. self.parentWindow.theUser .. "|r");
 			if (self.parentWindow.isBN) then
 				local bn = self.parentWindow.bn;
-				if bn.toonName and bn.toonName ~= "" then _G.GameTooltip:AddDoubleLine(L["Character"] .. ":",
+				if bn.toonName and bn.toonName ~= "" then GetTooltip():AddDoubleLine(L["Character"] .. ":",
 						"|cffffffff" .. bn.toonName .. "|r"); end
-				if bn.client and bn.client ~= "" then _G.GameTooltip:AddDoubleLine(L["Game"] .. ":",
+				if bn.client and bn.client ~= "" then GetTooltip():AddDoubleLine(L["Game"] .. ":",
 						"|cffffffff" .. bn.client .. "|r"); end
-				if bn.realmName and bn.realmName ~= "" then _G.GameTooltip:AddDoubleLine(L["Realm"] .. ":",
+				if bn.realmName and bn.realmName ~= "" then GetTooltip():AddDoubleLine(L["Realm"] .. ":",
 						"|cffffffff" .. bn.realmName .. "|r"); end
 			end
-			_G.GameTooltip:AddDoubleLine(L["Location"] .. ":", "|cffffffff" .. location .. "|r");
-			_G.GameTooltip:AddLine("|cff69ccf0" .. L["Click to update..."] .. "|r");
+			GetTooltip():AddDoubleLine(L["Location"] .. ":", "|cffffffff" .. location .. "|r");
+			GetTooltip():AddLine("|cff69ccf0" .. L["Click to update..."] .. "|r");
 			if not self.parentWindow.theUser:match("|") then
-				_G.GameTooltip:AddLine("|cff69ccf0" .. L["Shift + Click to copy name..."] .. "|r");
+				GetTooltip():AddLine("|cff69ccf0" .. L["Shift + Click to copy name..."] .. "|r");
 			end
-			_G.GameTooltip:AddLine("|cff69ccf0" .. L["Right-Click for profile links..."] .. "|r");
-			_G.GameTooltip:Show(txt);
+			GetTooltip():AddLine("|cff69ccf0" .. L["Right-Click for profile links..."] .. "|r");
+			GetTooltip():Show(txt);
 		else
 			--w2w tooltip
 			ShowW2WTip(self.parentWindow, self, "ANCHOR_RIGHT");
@@ -574,11 +574,11 @@ end
 
 local function sayOutputTooltip(self)
 	local mode = GetSayOutputType();
-	_G.GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
-	_G.GameTooltip:SetText(SAY_NAMES[mode] or mode);
-	_G.GameTooltip:AddLine(L["Click to switch between Say, Yell, and Emote."],
+	GetTooltip():SetOwner(self, "ANCHOR_RIGHT");
+	GetTooltip():SetText(SAY_NAMES[mode] or mode);
+	GetTooltip():AddLine(L["Click to switch between Say, Yell, and Emote."],
 		1, 1, 1, true);
-	_G.GameTooltip:Show();
+	GetTooltip():Show();
 end
 
 RegisterShortcut("sayOutput", L["Say, Yell, or Emote"], {
@@ -586,7 +586,7 @@ RegisterShortcut("sayOutput", L["Say, Yell, or Emote"], {
 	OnClick = function(self)
 		CycleSayOutputType();
 		paintSayOutput(self);
-		if(_G.GameTooltip:IsOwned(self)) then
+		if(GetTooltip():IsOwned(self)) then
 			sayOutputTooltip(self);
 		end
 	end,

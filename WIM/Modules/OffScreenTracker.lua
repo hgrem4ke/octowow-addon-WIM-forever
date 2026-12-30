@@ -36,13 +36,13 @@ local function createBlip()
         end
     end);
     obj:SetScript("OnEnter", function(self)
-        _G.GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
-        _G.GameTooltip:AddLine(L["WIM Window Off Screen"]);
-        _G.GameTooltip:AddLine("|cff69ccf0"..L["Click to reposition."].."|r");
-        _G.GameTooltip:Show(txt);
+        GetTooltip():SetOwner(self, "ANCHOR_RIGHT");
+        GetTooltip():AddLine(L["WIM Window Off Screen"]);
+        GetTooltip():AddLine("|cff69ccf0"..L["Click to reposition."].."|r");
+        GetTooltip():Show(txt);
     end);
     obj:SetScript("OnLeave", function(self)
-        _G.GameTooltip:Hide();
+        GetTooltip():Hide();
     end);
     return obj;
 end

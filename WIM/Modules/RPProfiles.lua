@@ -181,7 +181,7 @@ local function ensureTooltip(win)
         local rp = win.wimRPProfile;
         if(not rp) then return; end
         local fields = selectedFields();
-        local tooltip = _G.GameTooltip;
+        local tooltip = GetTooltip();
         tooltip:SetOwner(self, "ANCHOR_RIGHT");
         tooltip:SetText(rp.name or utils.GetReadableName(win.theUser), 1, 0.82, 0);
         if(fields.title and rp.title and rp.title ~= "") then
@@ -202,7 +202,7 @@ local function ensureTooltip(win)
         tooltip:Show();
     end);
     tip:SetScript("OnLeave", function()
-        _G.GameTooltip:Hide();
+        GetTooltip():Hide();
     end);
     win.wimRPTip = tip;
     return tip;

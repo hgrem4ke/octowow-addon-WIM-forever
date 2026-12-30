@@ -329,24 +329,24 @@ local function createMinimapIcon()
 				identifier = buildInfo.beta and "Beta "..buildInfo.beta or "";
 			end
 
-			_G.GameTooltip:SetOwner(self, "ANCHOR_TOPRIGHT");
-			-- _G.GameTooltip:AddLine(version);
+			GetTooltip():SetOwner(self, "ANCHOR_TOPRIGHT");
+			-- GetTooltip():AddLine(version);
 
 			if(buildInfo.alpha) then
-				_G.GameTooltip:AddDoubleLine(version, identifier, 1, 1, 1, .5, .5, .5);
-				_G.GameTooltip:AddLine(L["This is an early development build. Expect bugs, missing features, and instability."], nil, nil, nil, true);
+				GetTooltip():AddDoubleLine(version, identifier, 1, 1, 1, .5, .5, .5);
+				GetTooltip():AddLine(L["This is an early development build. Expect bugs, missing features, and instability."], nil, nil, nil, true);
 			elseif(buildInfo.beta) then
-				_G.GameTooltip:AddDoubleLine(version, identifier, 1, 1, 1, .5, .5, .5);
-				_G.GameTooltip:AddLine(L["This is a beta version. You may encounter bugs or unfinished features."], nil, nil, nil, true);
-				_G.GameTooltip:AddLine(" ");
-				_G.GameTooltip:AddDoubleLine(L["Leave Feedback"], "Ctrl + Click", 1, 1, 1, 0.25, 0.65, 1);
+				GetTooltip():AddDoubleLine(version, identifier, 1, 1, 1, .5, .5, .5);
+				GetTooltip():AddLine(L["This is a beta version. You may encounter bugs or unfinished features."], nil, nil, nil, true);
+				GetTooltip():AddLine(" ");
+				GetTooltip():AddDoubleLine(L["Leave Feedback"], "Ctrl + Click", 1, 1, 1, 0.25, 0.65, 1);
 			end
 
-			_G.GameTooltip:Show();
+			GetTooltip():Show();
 		end
     end
     icon.OnLeave = function(self)
-		_G.GameTooltip:Hide();
+		GetTooltip():Hide();
     end
     icon.OnDragStart = function(self)
         self.dragging = true;
@@ -354,7 +354,7 @@ local function createMinimapIcon()
 		self:LockHighlight();
 		self.icon:SetTexCoord(0, 1, 0, 1);
         self:SetScript('OnUpdate', self.OnUpdate);
-		_G.GameTooltip:Hide();
+		GetTooltip():Hide();
     end
     icon.OnDragStop = function(self)
         self.dragging = nil;

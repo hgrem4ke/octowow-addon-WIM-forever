@@ -435,12 +435,12 @@ local function createWidget()
     end
     button:SetScript("OnEnter", function(self)
         if(db.showToolTips == true and self.parentWindow.isHistory) then
-            _G.GameTooltip:SetOwner(self, "ANCHOR_TOPRIGHT");
-            _G.GameTooltip:SetText(L["Click to view message history."]);
+            GetTooltip():SetOwner(self, "ANCHOR_TOPRIGHT");
+            GetTooltip():SetText(L["Click to view message history."]);
         end
     end);
     button:SetScript("OnLeave", function(self)
-        _G.GameTooltip:Hide();
+        GetTooltip():Hide();
     end);
     button:SetScript("OnClick", function(self, button)
 		local win = self.parentWindow;
@@ -2749,12 +2749,12 @@ local function createHistoryViewer()
         end);
     win.nav.filters.header:SetScript("OnEnter", function(self)
             if(db.showToolTips == true) then
-                _G.GameTooltip:SetOwner(self, "ANCHOR_TOPRIGHT");
-                _G.GameTooltip:SetText(L["Click to change how history is filtered."]);
+                GetTooltip():SetOwner(self, "ANCHOR_TOPRIGHT");
+                GetTooltip():SetText(L["Click to change how history is filtered."]);
             end
         end);
     win.nav.filters.header:SetScript("OnLeave", function(self)
-            _G.GameTooltip:Hide();
+            GetTooltip():Hide();
         end);
 
     -- The filter-mode selector as the same modern dropdown control the
@@ -3134,15 +3134,15 @@ local function createHistoryViewer()
                     end);
                 button:SetScript("OnEnter", function(self)
                         if (not self.user and self:IsShown() and db.showToolTips == true) then
-                            _G.GameTooltip:SetOwner(self, "ANCHOR_TOPRIGHT");
-                            _G.GameTooltip:SetText(L["Results are hidden by the active filter. Click to open the Filters menu."]);
+                            GetTooltip():SetOwner(self, "ANCHOR_TOPRIGHT");
+                            GetTooltip():SetText(L["Results are hidden by the active filter. Click to open the Filters menu."]);
                         elseif (self.user == UNNAMED_HISTORY_CONVO and db.showToolTips == true) then
-                            _G.GameTooltip:SetOwner(self, "ANCHOR_TOPRIGHT");
-                            _G.GameTooltip:SetText(L["This conversation was saved without the other player's name."]);
+                            GetTooltip():SetOwner(self, "ANCHOR_TOPRIGHT");
+                            GetTooltip():SetText(L["This conversation was saved without the other player's name."]);
                         end
                     end);
                 button:SetScript("OnLeave", function(self)
-                        _G.GameTooltip:Hide();
+                        GetTooltip():Hide();
                     end);
                 button.delete = CreateFrame("Button", nil, button);
                 button.delete:SetNormalTexture("Interface\\AddOns\\"..addonTocName.."\\Modules\\Textures\\xNormal");
@@ -3299,12 +3299,12 @@ local function createHistoryViewer()
                     end);
                 button.rename:SetScript("OnEnter", function(self)
                         if (db.showToolTips == true) then
-                            _G.GameTooltip:SetOwner(self, "ANCHOR_TOPRIGHT");
-                            _G.GameTooltip:SetText(L["Enter the name this conversation belongs to."]);
+                            GetTooltip():SetOwner(self, "ANCHOR_TOPRIGHT");
+                            GetTooltip():SetText(L["Enter the name this conversation belongs to."]);
                         end
                     end);
                 button.rename:SetScript("OnLeave", function(self)
-                        _G.GameTooltip:Hide();
+                        GetTooltip():Hide();
                     end);
 
                 table.insert(win.nav.userList.scroll.buttons, button);
